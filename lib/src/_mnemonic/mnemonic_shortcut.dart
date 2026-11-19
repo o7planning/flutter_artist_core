@@ -11,6 +11,13 @@ enum MnemonicShortcut {
     'B',
     'Navigate Back / Close',
   ),
+  locateRegion(
+    MnemonicShortcutGroup.globalNavigation,
+    MnemonicModifier.mnemonic,
+    LogicalKeyboardKey.keyL,
+    'L',
+    'Locate / Highlight Active Region',
+  ),
 
   // --- Block & Form Operations ---
   create(
@@ -151,6 +158,29 @@ enum MnemonicShortcut {
     'Cancel Prozess',
   ),
 
+  // --- LOV & Selection Operations ---
+  confirm(
+    MnemonicShortcutGroup.actions,
+    MnemonicModifier.primary,
+    LogicalKeyboardKey.enter,
+    'Enter',
+    'Confirm Selection (OK)',
+  ),
+  selectAll(
+    MnemonicShortcutGroup.actions,
+    MnemonicModifier.mnemonic,
+    LogicalKeyboardKey.keyA,
+    'A',
+    'Select All Items',
+  ),
+  clearSelection(
+    MnemonicShortcutGroup.actions,
+    MnemonicModifier.mnemonic,
+    LogicalKeyboardKey.backspace,
+    'Backspace',
+    'Clear Selection',
+  ),
+
   // --- Developer & Diagnostic Tools ---
   debugFilterModel(
     MnemonicShortcutGroup.actions,
@@ -176,8 +206,8 @@ enum MnemonicShortcut {
   debugInspector(
     MnemonicShortcutGroup.actions,
     MnemonicModifier.mnemonic,
-    LogicalKeyboardKey.digit3,
-    '3',
+    LogicalKeyboardKey.digit4,
+    '4',
     'Inspect Prozess Context',
   );
 
