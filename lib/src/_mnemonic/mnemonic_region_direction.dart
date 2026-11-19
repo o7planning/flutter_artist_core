@@ -21,12 +21,10 @@ enum MnemonicRegionDirection {
   final PhysicalKeyboardKey physicalTriggerKey;
   final String keyDisplayLabel;
 
-  const MnemonicRegionDirection(
-    this.modifier,
-    this.triggerKey,
-    this.physicalTriggerKey,
-    this.keyDisplayLabel,
-  );
+  const MnemonicRegionDirection(this.modifier,
+      this.triggerKey,
+      this.physicalTriggerKey,
+      this.keyDisplayLabel,);
 
   /// Returns the platform-adapted shortcut label (e.g., `"Alt + `"` on Windows, `"Ctrl + `"` on macOS).
   String get shortcutLabel => '${modifier.label} + $keyDisplayLabel';

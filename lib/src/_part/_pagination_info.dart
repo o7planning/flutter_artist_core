@@ -14,24 +14,25 @@ class PaginationInfo {
   });
 
   PaginationInfo.empty()
-    : currentPage = 1,
-      pageSize = 0,
-      totalItems = 0,
-      totalPages = 0;
+      : currentPage = 1,
+        pageSize = 0,
+        totalItems = 0,
+        totalPages = 0;
 
   static PaginationInfo? copy(PaginationInfo? source) {
     return source == null
         ? null
         : PaginationInfo(
-          currentPage: source.currentPage,
-          pageSize: source.pageSize,
-          totalItems: source.totalItems,
-          totalPages: source.totalPages,
-        );
+      currentPage: source.currentPage,
+      pageSize: source.pageSize,
+      totalItems: source.totalItems,
+      totalPages: source.totalPages,
+    );
   }
 
   @override
   String toString() {
-    return "${runtimeType.toString()}[$currentPage,$pageSize,$totalItems,$totalPages]";
+    return "${runtimeType
+        .toString()}[$currentPage,$pageSize,$totalItems,$totalPages]";
   }
 }

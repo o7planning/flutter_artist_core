@@ -43,12 +43,12 @@ class ApiResult<D> {
 
   /// Creates a successful [ApiResult] transaction lifecycle sequence context.
   ApiResult.success({this.data, this.statusCode, this.statusMessage})
-    : assert(
-        statusCode == null ||
-            statusCode == 304 ||
-            (statusCode >= 200 && statusCode < 300),
-      ),
-      error = null;
+      : assert(
+  statusCode == null ||
+      statusCode == 304 ||
+      (statusCode >= 200 && statusCode < 300),
+  ),
+        error = null;
 
   /// Creates a faulty [ApiResult] runtime payload contextual exception instance.
   ApiResult.error({
@@ -58,21 +58,22 @@ class ApiResult<D> {
     required String errorMessage,
     List<String>? errorDetails,
     String? originErrorText,
-  }) : error = ApiError(
-         statusCode: statusCode,
-         statusMessage: statusMessage,
-         errorType: errorType,
-         errorMessage: errorMessage,
-         errorDetails: errorDetails,
-         originErrorText: originErrorText,
-       ),
-       data = null;
+  })
+      : error = ApiError(
+    statusCode: statusCode,
+    statusMessage: statusMessage,
+    errorType: errorType,
+    errorMessage: errorMessage,
+    errorDetails: errorDetails,
+    originErrorText: originErrorText,
+  ),
+        data = null;
 
   /// Directly replicates a pre-existing structural [ApiError] matrix mapping.
   ApiResult.fromError(ApiError this.error)
-    : statusCode = error.statusCode,
-      statusMessage = error.statusMessage,
-      data = null;
+      : statusCode = error.statusCode,
+        statusMessage = error.statusMessage,
+        data = null;
 
   /// Returns `true` if the current network transaction encountered a failure constraint.
   bool isError() {
@@ -116,13 +117,13 @@ class ApiResult<D> {
   /// ```
   ApiResult<PageData<D>> toPageDataResult() {
     PageData<D> pageData =
-        data == null ? PageData.empty() : PageData.ofItem(data as D);
+    data == null ? PageData.empty() : PageData.ofItem(data as D);
     return error == null
         ? ApiResult<PageData<D>>.success(
-          data: pageData,
-          statusCode: statusCode,
-          statusMessage: statusMessage,
-        )
+      data: pageData,
+      statusCode: statusCode,
+      statusMessage: statusMessage,
+    )
         : ApiResult<PageData<D>>.fromError(error!);
   }
 
@@ -137,13 +138,13 @@ class ApiResult<D> {
   /// ```
   ApiResult<ListData<D>> toListDataResult() {
     ListData<D> listData =
-        data == null ? ListData.empty() : ListData.ofItem(data as D);
+    data == null ? ListData.empty() : ListData.ofItem(data as D);
     return error == null
         ? ApiResult<ListData<D>>.success(
-          data: listData,
-          statusCode: statusCode,
-          statusMessage: statusMessage,
-        )
+      data: listData,
+      statusCode: statusCode,
+      statusMessage: statusMessage,
+    )
         : ApiResult<ListData<D>>.fromError(error!);
   }
 
@@ -152,10 +153,10 @@ class ApiResult<D> {
   ApiResult<R> toNullDataResult<R>() {
     return error == null
         ? ApiResult<R>.success(
-          statusCode: statusCode,
-          statusMessage: statusMessage,
-          data: null,
-        )
+      statusCode: statusCode,
+      statusMessage: statusMessage,
+      data: null,
+    )
         : ApiResult<R>.fromError(error!);
   }
 
@@ -163,10 +164,10 @@ class ApiResult<D> {
   ApiResult<void> toVoidResult() {
     return error == null
         ? ApiResult<void>.success(
-          statusCode: statusCode,
-          statusMessage: statusMessage,
-          data: null,
-        )
+      statusCode: statusCode,
+      statusMessage: statusMessage,
+      data: null,
+    )
         : ApiResult<void>.fromError(error!);
   }
 
@@ -185,10 +186,10 @@ class ApiResult<D> {
     F? fData = data == null ? null : converter(data as D);
     return error == null
         ? ApiResult<F>.success(
-          statusCode: statusCode,
-          statusMessage: statusMessage,
-          data: fData,
-        )
+      statusCode: statusCode,
+      statusMessage: statusMessage,
+      data: fData,
+    )
         : ApiResult<F>.fromError(error!);
   }
 
@@ -202,8 +203,7 @@ class ApiResult<D> {
   ///     ApiResult.createPageDataResultFromListDataResult(listResult);
   /// ```
   static ApiResult<PageData<ITEM>> createPageDataResultFromListDataResult<ITEM>(
-    ApiResult<ListData<ITEM>> listResult,
-  ) {
+      ApiResult<ListData<ITEM>> listResult,) {
     if (listResult.error != null) {
       return ApiResult<PageData<ITEM>>.fromError(listResult.error!);
     }
@@ -223,8 +223,7 @@ class ApiResult<D> {
   ///     ApiResult.createListDataResultFromPageDataResult(pageResult);
   /// ```
   static ApiResult<ListData<ITEM>> createListDataResultFromPageDataResult<ITEM>(
-    ApiResult<PageData<ITEM>> pageResult,
-  ) {
+      ApiResult<PageData<ITEM>> pageResult,) {
     if (pageResult.error != null) {
       return ApiResult<ListData<ITEM>>.fromError(pageResult.error!);
     }
@@ -254,16 +253,15 @@ class ApiResult<D> {
   ///     );
   /// ```
   static ApiResult<ListData<ITEM>> createFilteredListDataResult<ITEM>(
-    ApiResult<ListData<ITEM>> listResult,
-    bool Function(ITEM item) test,
-  ) {
+      ApiResult<ListData<ITEM>> listResult,
+      bool Function(ITEM item) test,) {
     if (listResult.error != null) {
       return ApiResult<ListData<ITEM>>.fromError(listResult.error!);
     }
 
     final ListData<ITEM>? currentData = listResult.data;
     final ListData<ITEM> filteredData =
-        currentData == null ? ListData<ITEM>.empty() : currentData.where(test);
+    currentData == null ? ListData<ITEM>.empty() : currentData.where(test);
 
     return ApiResult<ListData<ITEM>>.success(
       statusCode: listResult.statusCode,
@@ -291,9 +289,8 @@ class ApiResult<D> {
   /// ```
   static ApiResult<ListData<ITEM>>
   createFilteredListDataResultFromPageDataResult<ITEM>(
-    ApiResult<PageData<ITEM>> pageResult,
-    bool Function(ITEM item) test,
-  ) {
+      ApiResult<PageData<ITEM>> pageResult,
+      bool Function(ITEM item) test,) {
     // 1. Short-circuit and propagate errors immediately if the network invocation failed
     if (pageResult.error != null) {
       return ApiResult<ListData<ITEM>>.fromError(pageResult.error!);
@@ -335,9 +332,9 @@ class ApiResult<D> {
   /// }
   /// ```
   static ApiResult<ListData<ITEM>?> createListDataResultFromVoidResult<ITEM>(
-    ApiResult<void> voidResult, {
-    List<ITEM>? items,
-  }) {
+      ApiResult<void> voidResult, {
+        List<ITEM>? items,
+      }) {
     if (voidResult.isError()) {
       return ApiResult<ListData<ITEM>?>.fromError(voidResult.error!);
     }
@@ -359,8 +356,7 @@ class ApiResult<D> {
   ///   onSuccessData: () => "Cache Cleared Successfully!",
   /// );
   /// ```
-  static ApiResult<R> createFromVoidResult<R>(
-    ApiResult<void> voidResult, {
+  static ApiResult<R> createFromVoidResult<R>(ApiResult<void> voidResult, {
     required R? Function() onSuccessData,
   }) {
     if (voidResult.isError()) {
@@ -388,9 +384,9 @@ class ApiResult<D> {
   /// );
   /// ```
   static ApiResult<ListData<Y>> createMappedListDataResult<X, Y>(
-    ApiResult<ListData<X>> sourceResult, {
-    required Y Function(X item) itemConverter,
-  }) {
+      ApiResult<ListData<X>> sourceResult, {
+        required Y Function(X item) itemConverter,
+      }) {
     if (sourceResult.isError()) {
       return ApiResult<ListData<Y>>.fromError(sourceResult.error!);
     }
@@ -420,9 +416,9 @@ class ApiResult<D> {
   /// );
   /// ```
   static ApiResult<PageData<Y>> createMappedPageDataResult<X, Y>(
-    ApiResult<PageData<X>> sourceResult, {
-    required Y Function(X item) itemConverter,
-  }) {
+      ApiResult<PageData<X>> sourceResult, {
+        required Y Function(X item) itemConverter,
+      }) {
     if (sourceResult.isError()) {
       return ApiResult<PageData<Y>>.fromError(sourceResult.error!);
     }
@@ -467,8 +463,8 @@ class ApiResult<D> {
   ///     );
   /// ```
   static ApiResult<ListData<Y>> createMappedListDataResultFromGenericResult<
-    X,
-    Y
+  X,
+  Y
   >(ApiResult<X> sourceResult, {required Y Function(X item) itemConverter}) {
     // 1. Short-circuit and propagate underlying remote network exceptions immediately
     if (sourceResult.isError()) {
@@ -552,9 +548,9 @@ class ApiResult<D> {
   /// ```
   static ApiResult<ListData<Y>>
   createMappedListDataResultFromPageDataResult<X, Y>(
-    ApiResult<PageData<X>> pageResult, {
-    required Y Function(X item) itemConverter,
-  }) {
+      ApiResult<PageData<X>> pageResult, {
+        required Y Function(X item) itemConverter,
+      }) {
     // 1. Short-circuit and propagate errors immediately if the network invocation failed
     if (pageResult.isError()) {
       return ApiResult<ListData<Y>>.fromError(pageResult.error!);

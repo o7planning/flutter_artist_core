@@ -6,7 +6,9 @@ import 'package:flutter_artist_core/src/_enum/_log_entry_type.dart';
 import 'package:intl/intl.dart';
 
 export 'src/_mnemonic/_mnemonic.dart';
+export 'src/_catalog/__catalog.dart';
 export 'src/_adapter/_global_data_adapter.dart';
+export 'src/_adapter/_app_catalog_adapter.dart';
 export 'src/_adapter/_login_logout_adapter.dart';
 export 'src/_adapter/_notification_adapter.dart';
 export 'src/_adapter/_overlay_adapter.dart';

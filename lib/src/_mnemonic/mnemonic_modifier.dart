@@ -68,84 +68,95 @@ enum MnemonicModifier {
     final bool apple = usesMetaAsPrimary(resolvedPlatform);
 
     return switch (this) {
-      MnemonicModifier.primary => (
-        control: !apple,
-        meta: apple,
-        alt: false,
-        shift: false,
+      MnemonicModifier.primary =>
+      (
+      control: !apple,
+      meta: apple,
+      alt: false,
+      shift: false,
       ),
-      MnemonicModifier.primaryShift => (
-        control: !apple,
-        meta: apple,
-        alt: false,
-        shift: true,
+      MnemonicModifier.primaryShift =>
+      (
+      control: !apple,
+      meta: apple,
+      alt: false,
+      shift: true,
       ),
-      MnemonicModifier.mnemonic => (
-        control: apple,
-        meta: false,
-        alt: !apple,
-        shift: false,
+      MnemonicModifier.mnemonic =>
+      (
+      control: apple,
+      meta: false,
+      alt: !apple,
+      shift: false,
       ),
-      MnemonicModifier.mnemonicShift => (
-        control: apple,
-        meta: false,
-        alt: !apple,
-        shift: true,
+      MnemonicModifier.mnemonicShift =>
+      (
+      control: apple,
+      meta: false,
+      alt: !apple,
+      shift: true,
       ),
-      MnemonicModifier.control => (
-        control: true,
-        meta: false,
-        alt: false,
-        shift: false,
+      MnemonicModifier.control =>
+      (
+      control: true,
+      meta: false,
+      alt: false,
+      shift: false,
       ),
-      MnemonicModifier.controlShift => (
-        control: true,
-        meta: false,
-        alt: false,
-        shift: true,
+      MnemonicModifier.controlShift =>
+      (
+      control: true,
+      meta: false,
+      alt: false,
+      shift: true,
       ),
-      MnemonicModifier.meta => (
-        control: false,
-        meta: true,
-        alt: false,
-        shift: false,
+      MnemonicModifier.meta =>
+      (
+      control: false,
+      meta: true,
+      alt: false,
+      shift: false,
       ),
-      MnemonicModifier.metaShift => (
-        control: false,
-        meta: true,
-        alt: false,
-        shift: true,
+      MnemonicModifier.metaShift =>
+      (
+      control: false,
+      meta: true,
+      alt: false,
+      shift: true,
       ),
-      MnemonicModifier.alt => (
-        control: false,
-        meta: false,
-        alt: true,
-        shift: false,
+      MnemonicModifier.alt =>
+      (
+      control: false,
+      meta: false,
+      alt: true,
+      shift: false,
       ),
-      MnemonicModifier.altShift => (
-        control: false,
-        meta: false,
-        alt: true,
-        shift: true,
+      MnemonicModifier.altShift =>
+      (
+      control: false,
+      meta: false,
+      alt: true,
+      shift: true,
       ),
-      MnemonicModifier.controlAlt => (
-        control: true,
-        meta: false,
-        alt: true,
-        shift: false,
+      MnemonicModifier.controlAlt =>
+      (
+      control: true,
+      meta: false,
+      alt: true,
+      shift: false,
       ),
-      MnemonicModifier.none => (
-        control: false,
-        meta: false,
-        alt: false,
-        shift: false,
+      MnemonicModifier.none =>
+      (
+      control: false,
+      meta: false,
+      alt: false,
+      shift: false,
       ),
     };
   }
 
   /// Converts this modifier and a [LogicalKeyboardKey] into a Flutter [SingleActivator].
-  SingleActivator toActivator(
-    LogicalKeyboardKey key, {
+  SingleActivator toActivator(LogicalKeyboardKey key, {
     TargetPlatform? platform,
     bool includeRepeats = false,
   }) {

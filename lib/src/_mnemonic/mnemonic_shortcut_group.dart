@@ -9,7 +9,7 @@ enum MnemonicShortcutGroup {
   /// Record, pagination, and field-level traversal within the active view.
   fieldAndItemNavigation('Field & Item Navigation'),
 
-  /// Screen-level custom buttons wrapped with [ControlMnemonic].
+  /// Screen-level custom buttons wrapped with [MnemonicControl].
   customControls('Screen Controls'),
 
   /// Application-wide navigation (region cycling, help dialog, back navigation).
@@ -18,20 +18,4 @@ enum MnemonicShortcutGroup {
   final String title;
 
   const MnemonicShortcutGroup(this.title);
-}
-
-/// Immutable UI-agnostic descriptor for a keyboard shortcut entry.
-///
-/// Shared between `flutter_artist_core`, `flutter_artist`, and `flutter_artist_commons_ui`
-/// so any UI layer can render shortcut cheat sheets consistently.
-class MnemonicShortcutDescriptor {
-  final MnemonicShortcutGroup group;
-  final String actionLabel;
-  final List<String> keyCaps;
-
-  const MnemonicShortcutDescriptor({
-    required this.group,
-    required this.actionLabel,
-    required this.keyCaps,
-  });
 }

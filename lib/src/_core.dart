@@ -5,6 +5,8 @@ class FlutterArtistCore {
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
 
+  static bool get hasContext => navigatorKey.currentContext != null;
+
   /// Access the current BuildContext safely.
   static BuildContext get context {
     final ctx = navigatorKey.currentContext;
