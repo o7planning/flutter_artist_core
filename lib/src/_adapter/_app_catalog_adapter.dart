@@ -4,7 +4,7 @@ import '../../flutter_artist_core.dart';
 /// and optional permission allow-list during session initialization (both on
 /// cold-start auto-login and explicit login).
 ///
-/// If [performLoadAppCatalog] or [performLoadPermittedItemKeys] throws an exception, the
+/// If [performLoadAppCatalog] or [performLoadPermittedCatalogItemKeys] throws an exception, the
 /// framework treats session/catalog bootstrap as unsuccessful so the app does not
 /// enter a half-ready state.
 interface class FlutterArtistAppCatalogAdapter<
@@ -26,7 +26,7 @@ interface class FlutterArtistAppCatalogAdapter<
   /// (assuming [performLoadAppCatalog] already returned only allowed items).
   /// Returning a non-null set filters [CatalogItem]s by [CatalogItem.itemKey]
   /// and prunes any [CatalogGroup]s that end up with no permitted items.
-  Future<Set<String>?> performLoadPermittedItemKeys({
+  Future<Set<String>?> performLoadPermittedCatalogItemKeys({
     required USER loggedInUser,
     required GLOBAL_DATA globalData,
   }) async {
