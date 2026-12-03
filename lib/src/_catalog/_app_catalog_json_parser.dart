@@ -64,7 +64,8 @@ class AppCatalogJsonParser {
     return switch (rawType) {
       typeGroup => groupFromJson(json, path: path),
       typeItem => itemFromJson(json, path: path),
-      _ => throw FormatException(
+      _ =>
+        throw FormatException(
           'Unknown catalog entry type "$rawType" at $path. '
           'Expected "$typeGroup" or "$typeItem".',
         ),
@@ -130,17 +131,34 @@ class AppCatalogJsonParser {
     final String id = _readRequiredString(json, 'id', path: path);
     final String title = _readRequiredString(json, 'title', path: path);
     final String routeKey = _readRequiredString(json, 'routeKey', path: path);
+
+    // Prefer `itemKey`, accept `catalogItemKey` as a legacy alias, or fall back to `routeKey` if omitted.
+    final String? rawItemKey =
+        _readOptionalString(json, 'itemKey', path: path) ??
+        _readOptionalString(json, 'catalogItemKey', path: path);
+    final String itemKey =
+        (rawItemKey != null && rawItemKey.trim().isNotEmpty)
+            ? rawItemKey
+            : routeKey;
+
     final String? subtitle = _readOptionalString(json, 'subtitle', path: path);
     final String? iconKey = _readOptionalString(json, 'iconKey', path: path);
-    final String? moduleName =
-        _readOptionalString(json, 'moduleName', path: path);
+    final String? moduleName = _readOptionalString(
+      json,
+      'moduleName',
+      path: path,
+    );
     final String? badge = _readOptionalString(json, 'badge', path: path);
     final bool pinned = _readOptionalBool(json, 'pinned', path: path) ?? false;
-    final List<String> keywords =
-        _readOptionalStringList(json, 'keywords', path: path);
+    final List<String> keywords = _readOptionalStringList(
+      json,
+      'keywords',
+      path: path,
+    );
 
     return CatalogItem(
       id: id,
+      itemKey: itemKey,
       title: title,
       routeKey: routeKey,
       subtitle: subtitle,
@@ -157,6 +175,7 @@ class AppCatalogJsonParser {
     return <String, dynamic>{
       typeKey: typeItem,
       'id': item.id,
+      'itemKey': item.itemKey,
       'title': item.title,
       'routeKey': item.routeKey,
       if (item.subtitle != null) 'subtitle': item.subtitle,

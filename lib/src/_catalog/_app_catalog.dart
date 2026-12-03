@@ -9,10 +9,7 @@ class AppCatalog {
   /// Top-level entries (groups and standalone catalog items).
   final List<CatalogEntry> entries;
 
-  const AppCatalog({
-    this.version = 1,
-    required this.entries,
-  });
+  const AppCatalog({this.version = 1, required this.entries});
 
   /// Creates an empty catalog.
   const AppCatalog.empty({this.version = 1}) : entries = const [];
@@ -20,10 +17,7 @@ class AppCatalog {
   /// Returns a new [AppCatalog] where all [CatalogGroup]s are placed before
   /// [CatalogItem]s at every hierarchy level, preserving relative order.
   AppCatalog withGroupsFirst() {
-    return AppCatalog(
-      version: version,
-      entries: _sortGroupsFirst(entries),
-    );
+    return AppCatalog(version: version, entries: _sortGroupsFirst(entries));
   }
 
   /// Flattens and returns all [CatalogItem]s across the entire tree.
@@ -68,13 +62,24 @@ class AppCatalog {
   }
 
   /// Searches across all nested groups and returns matching [CatalogItem]s
-  /// by title, subtitle, routeKey, moduleName, or keywords.
+  /// by title, subtitle, itemKey, routeKey, moduleName, or keywords.
   List<CatalogItem> search(String query) {
     final String normalized = query.trim().toLowerCase();
     if (normalized.isEmpty) {
       return allItems;
     }
     return allItems.where((item) => item.matchesQuery(normalized)).toList();
+  }
+
+  /// Finds the first [CatalogItem] matching the given stable [itemKey],
+  /// or returns `null` if not found.
+  CatalogItem? findByItemKey(String itemKey) {
+    for (final CatalogItem item in allItems) {
+      if (item.itemKey == itemKey) {
+        return item;
+      }
+    }
+    return null;
   }
 
   /// Finds the first [CatalogItem] matching the given [routeKey]

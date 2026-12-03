@@ -2,6 +2,11 @@ part of '__catalog.dart';
 
 /// A leaf entry representing a navigable screen destination.
 final class CatalogItem extends CatalogEntry {
+  /// Stable logical identifier for this catalog item (e.g., `'hr.employee'`,
+  /// `'inventory.product'`). Used for permissions, pinning, and audit keys
+  /// independently of URL/route changes.
+  final String itemKey;
+
   /// Route key matching [FaRoute.path] in [FlutterArtistRouter].
   final String routeKey;
 
@@ -19,6 +24,7 @@ final class CatalogItem extends CatalogEntry {
 
   const CatalogItem({
     required super.id,
+    required this.itemKey,
     required super.title,
     required this.routeKey,
     super.subtitle,
@@ -32,6 +38,7 @@ final class CatalogItem extends CatalogEntry {
   /// Checks whether this item matches a normalized lowercase search [query].
   bool matchesQuery(String normalizedQuery) {
     if (title.toLowerCase().contains(normalizedQuery)) return true;
+    if (itemKey.toLowerCase().contains(normalizedQuery)) return true;
     if (routeKey.toLowerCase().contains(normalizedQuery)) return true;
     if (subtitle != null && subtitle!.toLowerCase().contains(normalizedQuery)) {
       return true;
@@ -51,6 +58,7 @@ final class CatalogItem extends CatalogEntry {
 
   CatalogItem copyWith({
     String? id,
+    String? itemKey,
     String? title,
     String? routeKey,
     String? subtitle,
@@ -62,6 +70,7 @@ final class CatalogItem extends CatalogEntry {
   }) {
     return CatalogItem(
       id: id ?? this.id,
+      itemKey: itemKey ?? this.itemKey,
       title: title ?? this.title,
       routeKey: routeKey ?? this.routeKey,
       subtitle: subtitle ?? this.subtitle,
