@@ -217,13 +217,11 @@ enum MnemonicShortcut {
   final String keyDisplayLabel;
   final String actionLabel;
 
-  const MnemonicShortcut(
-    this.group,
-    this.modifier,
-    this.triggerKey,
-    this.keyDisplayLabel,
-    this.actionLabel,
-  );
+  const MnemonicShortcut(this.group,
+      this.modifier,
+      this.triggerKey,
+      this.keyDisplayLabel,
+      this.actionLabel,);
 
   /// Builds a Flutter [SingleActivator] for this command on the given [platform].
   SingleActivator toActivator({
