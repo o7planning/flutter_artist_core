@@ -27,8 +27,13 @@ enum ToastTone {
 abstract interface class FlutterArtistOverlayAdapter
     implements FlutterArtistOverlayFeedback {
   /// Executes [asyncFunction] bounded inside a modal loading overlay mask.
+  ///
+  /// Set [showLoadingIndicator] to `false` for a transparent focus-safe pointer
+  /// shield (e.g., while executing a `FilterModel` `onChanged` hook from an
+  /// active `TextField` without flashing a spinner).
   Future<dynamic> runWithOverlay({
     double opacity = 0,
+    bool showLoadingIndicator = true,
     required Future<dynamic> Function() asyncFunction,
   });
 
