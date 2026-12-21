@@ -1,4 +1,4 @@
-part of '_overlay_adapter.dart';
+part of '__overlay_adapter.dart';
 
 /// Public caller-facing contract for displaying root-overlay SnackBars and toasts.
 ///

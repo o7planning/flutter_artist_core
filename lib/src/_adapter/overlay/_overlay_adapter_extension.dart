@@ -1,4 +1,4 @@
-part of '_overlay_adapter.dart';
+part of '__overlay_adapter.dart';
 
 /// Convenience helpers built on top of the core [FlutterArtistOverlayFeedback]
 /// contract without forcing custom adapters to implement one-off methods.
