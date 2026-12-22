@@ -11,7 +11,6 @@ export 'src/_adapter/_global_data_adapter.dart';
 export 'src/_adapter/_app_catalog_adapter.dart';
 export 'src/_adapter/_login_logout_adapter.dart';
 export 'src/_adapter/_notification_adapter.dart';
-export 'src/_adapter/overlay/__overlay_adapter.dart';
 export 'src/_adapter/_sse_notification_adapter.dart';
 export 'src/_enum/_log_entry_type.dart';
 export 'src/_enum/_sort_rule_side.dart';
