@@ -55,6 +55,13 @@ enum MnemonicShortcut {
     'U',
     'Reset Form Changes',
   ),
+  duplicate(
+    MnemonicShortcutGroup.actions,
+    MnemonicModifier.mnemonicShift,
+    LogicalKeyboardKey.keyD,
+    'D',
+    'Duplicate Current Item',
+  ),
   refresh(
     MnemonicShortcutGroup.actions,
     MnemonicModifier.mnemonic,
